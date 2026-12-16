@@ -137,10 +137,7 @@ format_fail(Suite, CasePat, CaseArgs, Reason) ->
     format_stack(Suite, CasePat, CaseArgs, Reason, ?FAILC, "FAILED").
 
 format_case(Suite, CasePat, Color, Res, Args) ->
-    case Res of
-        "OK" -> io:put_chars(user, colorize(Color, "."));
-        _ -> io:format(user, lists:flatten(["~n%%% ~p ==> ",CasePat,": ",colorize(Color, Res),"~n"]), [Suite | Args])
-    end.
+    io:format(user, lists:flatten(["%%% ~p ==> ",CasePat,": ",colorize(Color, Res),"~n"]), [Suite | Args]).
 
 format_stack(Suite, CasePat, CaseArgs, Reason, Color, Label) ->
     format_stack(Suite, CasePat, CaseArgs, Reason, Color, Label, true).
